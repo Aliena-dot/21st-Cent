@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The $1 Million Business Challenge</title>
+<style>
+:root{
+  --aqua:#75d8d2;
+  --deep:#10454d;
+  --cream:#fffdf6;
+  --mint:#e9fbf8;
+  --sun:#ffd45d;
+  --coral:#ff8a7a;
+  --pink:#f4a8d1;
+  --blue:#b5f0ff;
+  --white:#ffffff;
+  --shadow:0 18px 45px rgba(16,69,77,.12);
+  --radius:22px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Montserrat,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  background:
+    radial-gradient(circle at 10% 0%, rgba(117,216,210,.18), transparent 28%),
+    radial-gradient(circle at 100% 15%, rgba(255,212,93,.18), transparent 25%),
+    linear-gradient(180deg,#f9fffd,#fffdf6 35%,#fffaf2);
+  color:var(--deep);
+}
+.hero{
+  position:relative;
+  overflow:hidden;
+  padding:70px 6% 54px;
+  background:linear-gradient(135deg,var(--aqua),#95ece7 55%,#d7fffb);
+}
+.blob,.blob2,.blob3{position:absolute;border-radius:50%;filter:blur(2px);opacity:.25;pointer-events:none}
+.blob{width:260px;height:260px;background:var(--sun);top:-60px;right:-50px}
+.blob2{width:220px;height:220px;background:var(--pink);left:-70px;bottom:-75px}
+.blob3{width:160px;height:160px;background:var(--white);right:22%;bottom:-40px}
+.hero-grid{display:grid;grid-template-columns:1.3fr .9fr;gap:28px;align-items:end;position:relative;z-index:1}
+.kicker{display:inline-flex;gap:10px;align-items:center;background:#ffffffb3;border:1px solid #ffffff75;padding:10px 16px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+h1{margin:18px 0 10px;font-size:clamp(42px,7vw,86px);line-height:.93;letter-spacing:-.06em;max-width:780px}
+.lead{font-size:clamp(16px,2vw,20px);max-width:760px;line-height:1.6;margin:0 0 16px}
+.hero-badges{display:flex;gap:14px;flex-wrap:wrap;margin-top:24px}
+.badge{background:#ffffffb8;border:1px solid #ffffff8d;border-radius:14px;padding:12px 16px;min-width:140px;box-shadow:var(--shadow)}
+.badge strong{display:block;font-size:24px;line-height:1.1}
+.side-panel{background:#ffffffd8;border:1px solid #fff;border-radius:28px;padding:22px;box-shadow:var(--shadow)}
+.side-panel h3{margin:0 0 10px;font-size:22px}
+.quick-list{display:grid;gap:12px;margin-top:16px}
+.quick-item{display:grid;grid-template-columns:42px 1fr;gap:12px;align-items:start;background:var(--mint);padding:12px;border-radius:16px}
+.quick-icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:#fff;font-size:22px}
+.topbar{position:sticky;top:0;z-index:10;background:#fffdf8ea;backdrop-filter:blur(10px);border-bottom:1px solid rgba(16,69,77,.08)}
+.topbar-wrap{max-width:1180px;margin:auto;padding:14px 20px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.nav{display:flex;flex-wrap:wrap;gap:10px}
+.nav a,.btn{appearance:none;border:0;cursor:pointer;text-decoration:none;color:var(--deep);font-weight:800;background:var(--sun);padding:11px 16px;border-radius:12px;box-shadow:0 8px 16px rgba(255,212,93,.25);transition:.2s transform,.2s opacity}
+.nav a:hover,.btn:hover{transform:translateY(-2px)}
+.btn.secondary{background:#e9f7f5;box-shadow:none}
+.wrap{max-width:1180px;margin:auto;padding:28px 20px 60px}
+.dashboard{display:grid;grid-template-columns:1.25fr .75fr;gap:18px;margin-bottom:18px}
+.card{background:rgba(255,255,255,.82);border:1px solid rgba(16,69,77,.08);border-radius:var(--radius);box-shadow:var(--shadow)}
+.card-inner{padding:24px}
+.section{scroll-margin-top:90px;margin-top:18px}
+.section .head{display:flex;gap:16px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
+.tag{display:inline-flex;align-items:center;gap:8px;background:var(--mint);padding:8px 12px;border-radius:999px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.1em}
+h2{font-size:clamp(28px,4vw,38px);line-height:1.05;margin:12px 0 10px;letter-spacing:-.04em}
+p{line-height:1.65}
+.challenge-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.challenge-card{padding:18px;border-radius:20px;color:var(--deep);min-height:184px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.challenge-card:nth-child(1){background:linear-gradient(135deg,#d8fff8,#b4f2e8)}
+.challenge-card:nth-child(2){background:linear-gradient(135deg,#fff2c1,#ffe087)}
+.challenge-card:nth-child(3){background:linear-gradient(135deg,#ffe2dd,#ffc1b6)}
+.challenge-card:nth-child(4){background:linear-gradient(135deg,#ece6ff,#d7cbff)}
+.challenge-card .emoji{font-size:42px}
+.challenge-card small{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.challenge-card b{display:block;font-size:22px;margin:6px 0}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.inspo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:16px}
+.inspo{border-radius:18px;background:#fff;border:1px solid rgba(16,69,77,.08);overflow:hidden;box-shadow:0 10px 26px rgba(16,69,77,.08)}
+.inspo-visual{height:150px;display:grid;place-items:center;background:linear-gradient(135deg,#ddfffa,#f5fffd)}
+.inspo svg{width:86%;height:86%}
+.inspo-copy{padding:14px}
+.inspo-copy b{display:block;font-size:18px;margin-bottom:5px}
+.field{margin:12px 0}
+label{display:block;font-weight:800;margin-bottom:6px}
+input[type=text],input[type=number],textarea{width:100%;padding:12px 13px;border:1px solid #acd9d4;border-radius:14px;background:white;font:inherit;color:var(--deep)}
+textarea{min-height:90px;resize:vertical}
+.timerbox{display:grid;gap:12px}
+.timer{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.timeunit{background:var(--mint);padding:16px 10px;border-radius:18px;text-align:center}
+.timeunit strong{display:block;font-size:clamp(26px,3vw,36px);line-height:1}
+.progress-shell{background:#ebf5f4;border-radius:999px;height:14px;overflow:hidden}
+.progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--aqua),#56c3bb)}
+.mini-note{font-size:14px;color:#2d6a66}
+.money-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.money-box{background:linear-gradient(135deg,var(--deep),#185f69);color:white;padding:18px;border-radius:20px}
+.money-box strong{display:block;font-size:clamp(22px,3vw,34px)}
+.budget-wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;align-items:start}
+.budget-list{display:grid;gap:12px}
+.budget-row{background:#f9fffe;border:1px solid #dcf1ee;border-radius:18px;padding:15px}
+.budget-top{display:grid;grid-template-columns:1.6fr 1fr auto;gap:10px;align-items:center}
+.budget-row small{display:block;color:#3f6f73;margin-bottom:6px}
+.range{width:100%}
+.justify{margin-top:10px;min-height:65px}
+.chart{padding:18px}
+.pie{width:240px;height:240px;margin:12px auto 18px;border-radius:50%;background:conic-gradient(#d8ece9 0 100%);border:12px solid white;box-shadow:inset 0 0 0 1px rgba(16,69,77,.08),0 12px 26px rgba(16,69,77,.12)}
+.legend{display:grid;gap:10px}
+.legend-item{display:grid;grid-template-columns:16px 1fr auto;gap:10px;align-items:center;font-size:14px}
+.swatch{width:16px;height:16px;border-radius:5px}
+.status{padding:12px 14px;border-radius:14px;font-weight:700;margin-top:12px}
+.good{background:#e8fff4;color:#0d7a56}
+.warn{background:#fff1ee;color:#b34b37}
+.prompt-box{background:linear-gradient(135deg,#effdf9,#fff);padding:16px;border-radius:18px;border:1px dashed #95d8cf}
+.pitch-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.pitch-tip{background:#fff7d7;padding:14px;border-radius:16px}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.check-item{display:flex;gap:12px;align-items:center;background:#f8fffe;padding:14px;border:1px solid #def1ef;border-radius:16px}
+input[type=checkbox]{accent-color:#1e8e83;width:22px;height:22px;flex:0 0 auto}
+.footer-note{text-align:center;padding:20px 10px 36px;color:#557478;font-size:14px}
+.sparkle{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:999}
+.spark{position:absolute;font-size:22px;animation:fall 1400ms ease-out forwards}
+@keyframes fall{0%{opacity:1;transform:translateY(0) scale(.8) rotate(0deg)}100%{opacity:0;transform:translateY(140px) scale(1.5) rotate(180deg)}}
+@media (max-width:980px){
+  .hero-grid,.dashboard,.budget-wrap,.row{grid-template-columns:1fr}
+  .challenge-grid,.inspo-grid,.checks,.pitch-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:680px){
+  .challenge-grid,.inspo-grid,.checks,.pitch-grid,.money-strip,.timer{grid-template-columns:1fr}
+  .budget-top{grid-template-columns:1fr}
+  .topbar-wrap{justify-content:center}
+  h1{font-size:42px}
+}
+@media print{
+  .topbar,.btn,.nav{display:none!important}
+  body{background:white}
+  .card{box-shadow:none}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="blob"></div><div class="blob2"></div><div class="blob3"></div>
+  <div class="hero-grid">
+    <div>
+      <div class="kicker">💡 21st Century Business Management · classroom workshop</div>
+      <h1>The $1 Million Business Challenge.</h1>
+      <p class="lead">You have the idea. You have the investor. You have <strong>60 minutes</strong> to turn your business plan into a launch-ready business concept that looks exciting, realistic and investable.</p>
+      <div class="hero-badges">
+        <div class="badge"><strong>TT$1M</strong> fictional investment</div>
+        <div class="badge"><strong>4</strong> student challenges</div>
+        <div class="badge"><strong>2 mins</strong> final investor pitch</div>
+      </div>
+    </div>
+    <aside class="side-panel">
+      <h3>What you must produce today</h3>
+      <div class="quick-list">
+        <div class="quick-item"><div class="quick-icon">🖼️</div><div><strong>Visual concept</strong><div>Product, location and branding</div></div></div>
+        <div class="quick-item"><div class="quick-icon">💸</div><div><strong>Budget plan</strong><div>Spend TT$1,000,000 wisely</div></div></div>
+        <div class="quick-item"><div class="quick-icon">🎯</div><div><strong>Vision board</strong><div>One-slide launch proposal</div></div></div>
+        <div class="quick-item"><div class="quick-icon">🎤</div><div><strong>Investor pitch</strong><div>Convince us in 2 minutes</div></div></div>
+      </div>
+    </aside>
+  </div>
+</header>
+
+<div class="topbar">
+  <div class="topbar-wrap">
+    <nav class="nav">
+      <a href="#overview">Start</a>
+      <a href="#design">Design</a>
+      <a href="#budget">Budget</a>
+      <a href="#vision">Vision board</a>
+      <a href="#pitch">Pitch</a>
+      <a href="#finish">Checklist</a>
+    </nav>
+    <div>
+      <button class="btn secondary" id="startTimer">Start 60-min timer</button>
+      <button class="btn secondary" id="resetTimer">Reset timer</button>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <section id="overview" class="dashboard">
+    <div class="card"><div class="card-inner">
+      <div class="tag">Challenge map</div>
+      <h2>Your mission today</h2>
+      <p>This is not just writing. This is building. Use your actual assignment idea and imagine an investor has given you TT$1 million to bring it to life. Every decision should fit your target market, your product and your business goals.</p>
+      <div class="challenge-grid">
+        <div class="challenge-card"><div><small>Challenge 01</small><b>Build the business</b><div>Design the product, location and customer experience.</div></div><div class="emoji">🏬</div></div>
+        <div class="challenge-card"><div><small>Challenge 02</small><b>Spend the money</b><div>Allocate the TT$1 million and justify every dollar.</div></div><div class="emoji">💵</div></div>
+        <div class="challenge-card"><div><small>Challenge 03</small><b>Create the board</b><div>Build a one-slide visual summary of your launch plan.</div></div><div class="emoji">🧠</div></div>
+        <div class="challenge-card"><div><small>Challenge 04</small><b>Pitch the vision</b><div>Present your business as if investors are ready to decide.</div></div><div class="emoji">🚀</div></div>
+      </div>
+    </div></div>
+    <div class="card"><div class="card-inner timerbox">
+      <div class="tag">Live timer</div>
+      <h2 style="margin-top:0">Beat the clock</h2>
+      <div class="timer" aria-live="polite">
+        <div class="timeunit"><strong id="mins">60</strong><span>minutes</span></div>
+        <div class="timeunit"><strong id="secs">00</strong><span>seconds</span></div>
+        <div class="timeunit"><strong id="doneCount">0</strong><span>tasks done</span></div>
+        <div class="timeunit"><strong id="fundLeftMini">1M</strong><span>funds left</span></div>
+      </div>
+      <div class="progress-shell"><div class="progress-bar" id="masterProgress"></div></div>
+      <div class="mini-note" id="masterText">0% complete · start designing.</div>
+      <div class="field">
+        <label for="team">Business / group name</label>
+        <input id="team" type="text" placeholder="Example: MatchaGo, Glow Theory, CampusSip">
+      </div>
+    </div></div>
+  </section>
+
+  <section id="design" class="section card"><div class="card-inner">
+    <div class="head">
+      <div>
+        <div class="tag">Challenge 01 · 15–20 mins</div>
+        <h2>Design your business like a real launch</h2>
+      </div>
+    </div>
+    <p>Create visuals using Canva, PowerPoint, AI image generation or hand-drawn sketches. Your visuals should clearly show what the customer buys, where the business operates and how the brand feels.</p>
+
+    <div class="inspo-grid">
+      <div class="inspo">
+        <div class="inspo-visual">
+          <svg viewBox="0 0 200 140" xmlns="http://www.w3.org/2000/svg"><rect x="16" y="32" width="168" height="88" rx="12" fill="#fff" stroke="#7bd0ca"/><rect x="33" y="16" width="134" height="32" rx="10" fill="#ffd45d"/><rect x="30" y="63" width="42" height="37" rx="8" fill="#bff5ef"/><rect x="82" y="63" width="42" height="37" rx="8" fill="#bff5ef"/><rect x="134" y="63" width="20" height="37" rx="8" fill="#bff5ef"/><text x="100" y="38" text-anchor="middle" font-size="14" font-weight="700" fill="#10454d">YOUR STORE</text></svg>
+        </div>
+        <div class="inspo-copy"><b>Physical location</b>Shop, pop-up, kiosk, salon, studio, café or mini-factory.</div>
+      </div>
+      <div class="inspo">
+        <div class="inspo-visual">
+          <svg viewBox="0 0 200 140" xmlns="http://www.w3.org/2000/svg"><rect x="70" y="22" width="56" height="92" rx="16" fill="#fff" stroke="#7bd0ca" stroke-width="3"/><rect x="84" y="14" width="28" height="20" rx="8" fill="#10454d"/><rect x="82" y="54" width="32" height="36" rx="10" fill="#ffd45d"/><circle cx="98" cy="73" r="9" fill="#fff7d7"/><text x="100" y="126" text-anchor="middle" font-size="13" font-weight="700" fill="#10454d">PRODUCT PACKAGING</text></svg>
+        </div>
+        <div class="inspo-copy"><b>Product and packaging</b>Show the actual item customers will buy.</div>
+      </div>
+      <div class="inspo">
+        <div class="inspo-visual">
+          <svg viewBox="0 0 200 140" xmlns="http://www.w3.org/2000/svg"><path d="M20 99h160" stroke="#10454d" stroke-width="4" stroke-linecap="round"/><circle cx="48" cy="92" r="18" fill="#75d8d2"/><circle cx="100" cy="92" r="18" fill="#ffd45d"/><circle cx="152" cy="92" r="18" fill="#ff8a7a"/><path d="M48 92l20-25 32 0 20 25" fill="none" stroke="#10454d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="inspo-copy"><b>Customer experience</b>How do customers move, browse, buy and enjoy the product?</div>
+      </div>
+      <div class="inspo">
+        <div class="inspo-visual">
+          <svg viewBox="0 0 200 140" xmlns="http://www.w3.org/2000/svg"><rect x="22" y="20" width="70" height="100" rx="12" fill="#fff" stroke="#7bd0ca"/><rect x="108" y="20" width="70" height="100" rx="12" fill="#fff" stroke="#7bd0ca"/><path d="M57 100c10-27 29-35 29-35" stroke="#10454d" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="145" cy="54" r="18" fill="#ffd45d"/><path d="M138 54h14M145 47v14" stroke="#10454d" stroke-width="3" stroke-linecap="round"/></svg>
+        </div>
+        <div class="inspo-copy"><b>Branding and promotion</b>Signage, social post, launch poster or packaging identity.</div>
+      </div>
+    </div>
+
+    <div class="row" style="margin-top:18px">
+      <div class="prompt-box">
+        <label>Copyable AI prompt</label>
+        <div id="promptText">Create a realistic business concept image for [business name]. Our product is [describe product]. Our target customers are [describe target market]. Our brand colours are [describe colours]. Show our physical business location, signage, interior, product displays, packaging and customer experience. Make it exciting but realistic for a start-up with TT$1 million in investment.</div>
+        <div style="margin-top:12px"><button class="btn" id="copyPrompt">Copy prompt</button></div>
+      </div>
+      <div>
+        <label for="designNotes">Quick design notes</label>
+        <textarea id="designNotes" placeholder="What should your business look like? What vibe are you creating? What should your customers feel when they see it?"></textarea>
+      </div>
+    </div>
+  </div></section>
+
+  <section id="budget" class="section card"><div class="card-inner">
+    <div class="tag">Challenge 02 · 15 mins</div>
+    <h2>Spend your TT$1 million wisely</h2>
+    <p>Every dollar should have a purpose. Think like a real founder. If you spend too much in one area, what will suffer? If you spend too little, what risk are you taking?</p>
+
+    <div class="money-strip">
+      <div class="money-box">Investment<strong>TT$1,000,000</strong></div>
+      <div class="money-box">Allocated<strong id="spent">TT$0</strong></div>
+      <div class="money-box">Remaining<strong id="left">TT$1,000,000</strong></div>
+    </div>
+
+    <div class="budget-wrap">
+      <div>
+        <div id="budgetList" class="budget-list"></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+          <button class="btn" id="loadExample">Load MatchaGo example</button>
+          <button class="btn secondary" id="clearBudget">Clear budget</button>
+          <button class="btn secondary" id="downloadBudget">Download my budget</button>
+        </div>
+        <div id="budgetStatus" class="status good">Start allocating your funding.</div>
+      </div>
+      <aside class="card chart">
+        <div class="tag">Live budget visual</div>
+        <div class="pie" id="pie"></div>
+        <div class="legend" id="legend"></div>
+      </aside>
+    </div>
+  </div></section>
+
+  <section id="vision" class="section card"><div class="card-inner">
+    <div class="tag">Challenge 03 · 15 mins</div>
+    <h2>Create your one-slide vision board</h2>
+    <p>Your board should feel like a mini launch proposal. Think of it as the slide that makes investors say, “I can see this business coming to life.”</p>
+    <div class="pitch-grid">
+      <div class="pitch-tip"><strong>Include your product</strong><br>Product image or mock-up, short tagline and customer benefit.</div>
+      <div class="pitch-tip"><strong>Show the location</strong><br>Store, kiosk, salon, factory, studio or online set-up.</div>
+      <div class="pitch-tip"><strong>Show the customer</strong><br>Who is it for? Make the target market visible.</div>
+      <div class="pitch-tip"><strong>Show the money</strong><br>Display your key budget decisions and growth idea.</div>
+    </div>
+    <div class="row" style="margin-top:18px">
+      <div>
+        <label for="visionIdea">One-sentence business vision</label>
+        <textarea id="visionIdea" placeholder="Example: MatchaGo brings convenient, ready-to-drink matcha to busy students and young professionals through eye-catching branding, portable packaging and strategic retail locations."></textarea>
+      </div>
+      <div>
+        <label for="growthIdea">Future growth idea</label>
+        <textarea id="growthIdea" placeholder="How will you grow in the future? More products? New locations? New customer groups?"></textarea>
+      </div>
+    </div>
+  </div></section>
+
+  <section id="pitch" class="section card"><div class="card-inner">
+    <div class="tag">Challenge 04 · 2 mins per group</div>
+    <h2>Convince the investor</h2>
+    <p>Use your assignment thinking, but present it as a confident founder. Keep it clear, persuasive and realistic.</p>
+    <div class="pitch-grid">
+      <div class="pitch-tip"><strong>1. Product</strong><br>What are you selling and what problem does it solve?</div>
+      <div class="pitch-tip"><strong>2. Customer</strong><br>Who will buy it and why?</div>
+      <div class="pitch-tip"><strong>3. Advantage</strong><br>Why will they choose you over competitors?</div>
+      <div class="pitch-tip"><strong>4. Money</strong><br>How will you use the investment and grow the business?</div>
+    </div>
+    <div class="row" style="margin-top:18px">
+      <div>
+        <label for="pitchNotes">Pitch notes</label>
+        <textarea id="pitchNotes" placeholder="Write your strongest talking points here."></textarea>
+      </div>
+      <div>
+        <label for="hook">Opening hook</label>
+        <textarea id="hook" placeholder="Example: We are not just selling a drink. We are selling convenience, energy and a lifestyle that fits busy students."></textarea>
+      </div>
+    </div>
+  </div></section>
+
+  <section id="finish" class="section card"><div class="card-inner">
+    <div class="tag">Final check</div>
+    <h2>Are you presentation-ready?</h2>
+    <div class="progress-shell" style="margin:14px 0 10px"><div class="progress-bar" id="checkProgress"></div></div>
+    <div class="mini-note" id="checkText">0 of 6 completed</div>
+    <div class="checks" id="checks"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
+      <button class="btn secondary" onclick="window.print()">Print / Save as PDF</button>
+      <button class="btn" id="celebrateBtn">Celebrate progress</button>
+    </div>
+  </div></section>
+</main>
+
+<div class="footer-note">Classroom activity only · The TT$1 million is fictional · This supports Steps 1–8 and does not replace Step 9 from your Finance Lecturer.</div>
+<div class="sparkle" id="sparkle"></div>
+
+<script>
+const fmt = n => 'TT$' + Math.round(n).toLocaleString('en-TT');
+const palette = ['#75d8d2','#ffd45d','#ff8a7a','#d1c2ff','#6dc6ff','#9be2b2','#10454d'];
+const categories = [
+  ['Physical location and renovation',250000,'Prepare the space customers will see or where production will happen.'],
+  ['Machinery and equipment',200000,'Buy the tools or machines needed to produce or deliver the product.'],
+  ['Raw materials and inventory',150000,'Purchase ingredients, stock or packaging.'],
+  ['Employees and training',150000,'Recruit staff and make sure they are trained properly.'],
+  ['Marketing and branding',100000,'Launch the brand and reach your target market.'],
+  ['Technology and distribution',50000,'Support ordering, sales, delivery or online systems.'],
+  ['Emergency reserve',100000,'Keep a safety buffer for unexpected costs.']
+];
+const tasks = [
+  'We created a product or packaging visual.',
+  'We created a physical business location visual.',
+  'We allocated the full TT$1 million or justified a reserve.',
+  'We built a one-slide vision board.',
+  'We prepared a 2-minute investor pitch.',
+  'We can clearly explain why customers will buy from us.'
+];
+const budgetList = document.getElementById('budgetList');
+function buildBudget(){
+  budgetList.innerHTML='';
+  categories.forEach((c,i)=>{
+    const row=document.createElement('div');
+    row.className='budget-row';
+    row.innerHTML=`
+      <div class="budget-top">
+        <div><small>Category ${i+1}</small><strong>${c[0]}</strong></div>
+        <input type="number" min="0" step="1000" id="n${i}" value="0" aria-label="${c[0]} amount">
+        <span id="v${i}" style="font-weight:800">TT$0</span>
+      </div>
+      <input class="range" type="range" min="0" max="500000" step="1000" value="0" id="s${i}" aria-label="${c[0]} slider">
+      <textarea class="justify" id="j${i}" placeholder="Why is this spending necessary for your business?"></textarea>
+    `;
+    budgetList.appendChild(row);
+  });
+}
+buildBudget();
+function values(){ return categories.map((_,i)=> Math.max(0, Number(document.getElementById('n'+i).value)||0)); }
+function syncFromNumber(i){
+  document.getElementById('s'+i).value=document.getElementById('n'+i).value||0;
+  updateBudget();
+}
+function syncFromSlider(i){
+  document.getElementById('n'+i).value=document.getElementById('s'+i).value||0;
+  updateBudget();
+}
+function updateBudget(){
+  const vals=values();
+  vals.forEach((v,i)=>document.getElementById('v'+i).textContent=fmt(v));
+  const spent=vals.reduce((a,b)=>a+b,0);
+  const left=1000000-spent;
+  document.getElementById('spent').textContent=fmt(spent);
+  document.getElementById('left').textContent=fmt(Math.max(left,0));
+  document.getElementById('fundLeftMini').textContent = left>=1000 ? (Math.round(left/1000)+'k') : Math.max(left,0);
+  const status=document.getElementById('budgetStatus');
+  if(spent>1000000){
+    status.className='status warn';
+    status.textContent='Over budget by '+fmt(spent-1000000)+'. Rebalance your choices.';
+  } else if(spent===1000000){
+    status.className='status good';
+    status.textContent='Perfect. Your full TT$1 million has been allocated.';
+    burst();
+  } else {
+    status.className='status good';
+    status.textContent='You still have '+fmt(left)+' available. Keep allocating or justify a reserve.';
+  }
+  drawPie(vals);
+  save();
+  updateMaster();
+}
+function drawPie(vals){
+  const total = vals.reduce((a,b)=>a+b,0);
+  const pie=document.getElementById('pie');
+  const legend=document.getElementById('legend');
+  legend.innerHTML='';
+  if(total<=0){
+    pie.style.background='conic-gradient(#d8ece9 0 100%)';
+  } else {
+    let start=0;
+    const parts=[];
+    vals.forEach((v,i)=>{
+      if(v>0){
+        const end = start + (v/total)*100;
+        parts.push(`${palette[i%palette.length]} ${start}% ${end}%`);
+        start=end;
+      }
+    });
+    pie.style.background=`conic-gradient(${parts.join(',')})`;
+  }
+  categories.forEach((c,i)=>{
+    if(vals[i]>0){
+      const item=document.createElement('div');
+      item.className='legend-item';
+      item.innerHTML=`<span class="swatch" style="background:${palette[i%palette.length]}"></span><span>${c[0]}</span><strong>${fmt(vals[i])}</strong>`;
+      legend.appendChild(item);
+    }
+  });
+}
+for(let i=0;i<categories.length;i++){
+  document.addEventListener('input',e=>{
+    if(e.target.id==='n'+i) syncFromNumber(i);
+    if(e.target.id==='s'+i) syncFromSlider(i);
+  });
+}
+document.getElementById('loadExample').onclick=()=>{
+  categories.forEach((c,i)=>{
+    document.getElementById('n'+i).value=c[1];
+    document.getElementById('s'+i).value=c[1];
+    document.getElementById('j'+i).value=c[2];
+  });
+  updateBudget();
+};
+document.getElementById('clearBudget').onclick=()=>{
+  categories.forEach((c,i)=>{
+    document.getElementById('n'+i).value=0;
+    document.getElementById('s'+i).value=0;
+    document.getElementById('j'+i).value='';
+  });
+  updateBudget();
+};
+document.getElementById('downloadBudget').onclick=()=>{
+  const vals=values();
+  const txt = `Business: ${document.getElementById('team').value}\n\n`+
+  categories.map((c,i)=>`${c[0]}: ${fmt(vals[i])}\nWhy: ${document.getElementById('j'+i).value}`).join('\n\n')+
+  `\n\nVision: ${document.getElementById('visionIdea').value}\n\nGrowth: ${document.getElementById('growthIdea').value}\n\nPitch notes: ${document.getElementById('pitchNotes').value}`;
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain'}));
+  a.download='million-dollar-business-challenge.txt';
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1200);
+};
+
+document.getElementById('copyPrompt').onclick = async()=>{
+  const text=document.getElementById('promptText').innerText;
+  try{await navigator.clipboard.writeText(text); alert('Prompt copied!');}
+  catch(e){window.prompt('Copy this prompt:',text)}
+};
+
+const checks=document.getElementById('checks');
+tasks.forEach((t,i)=>{
+  const div=document.createElement('label');
+  div.className='check-item';
+  div.innerHTML=`<input type="checkbox" id="c${i}"><span>${t}</span>`;
+  checks.appendChild(div);
+});
+function updateChecks(){
+  const done=tasks.filter((_,i)=>document.getElementById('c'+i).checked).length;
+  const pct=(done/tasks.length)*100;
+  document.getElementById('checkProgress').style.width=pct+'%';
+  document.getElementById('checkText').textContent=`${done} of ${tasks.length} completed`;
+  document.getElementById('doneCount').textContent=done;
+  if(done===tasks.length) burst();
+  save();
+  updateMaster();
+}
+document.addEventListener('change',e=>{ if(e.target.type==='checkbox') updateChecks(); });
+
+function updateMaster(){
+  const done=tasks.filter((_,i)=>document.getElementById('c'+i).checked).length;
+  const budgetFilled= values().reduce((a,b)=>a+b,0)>=1000000 ? 1 : values().reduce((a,b)=>a+b,0)>0 ? 0.5 : 0;
+  const textFields=['team','designNotes','visionIdea','growthIdea','pitchNotes','hook'];
+  const textScore=textFields.filter(id => (document.getElementById(id).value||'').trim().length>0).length/textFields.length;
+  const overall=((done/tasks.length)*0.55 + budgetFilled*0.2 + textScore*0.25)*100;
+  document.getElementById('masterProgress').style.width=overall.toFixed(0)+'%';
+  document.getElementById('masterText').textContent=`${overall.toFixed(0)}% complete · keep building your business.`;
+}
+
+let timerInt=null, remaining=3600;
+function paintTime(){
+  const m=Math.floor(remaining/60), s=remaining%60;
+  document.getElementById('mins').textContent=String(m).padStart(2,'0');
+  document.getElementById('secs').textContent=String(s).padStart(2,'0');
+}
+document.getElementById('startTimer').onclick=()=>{
+  if(timerInt) return;
+  timerInt=setInterval(()=>{
+    if(remaining>0){ remaining--; paintTime(); save(); }
+    else { clearInterval(timerInt); timerInt=null; burst(); alert('Time is up! Get ready to pitch.'); }
+  },1000);
+};
+document.getElementById('resetTimer').onclick=()=>{ clearInterval(timerInt); timerInt=null; remaining=3600; paintTime(); save(); };
+paintTime();
+
+function burst(){
+  const holder=document.getElementById('sparkle');
+  const icons=['✨','💸','🎉','💡','🚀','⭐'];
+  for(let i=0;i<22;i++){
+    const s=document.createElement('div');
+    s.className='spark';
+    s.textContent=icons[Math.floor(Math.random()*icons.length)];
+    s.style.left=Math.random()*100+'vw';
+    s.style.top=(Math.random()*12+4)+'vh';
+    s.style.animationDelay=(Math.random()*180)+'ms';
+    holder.appendChild(s);
+    setTimeout(()=>s.remove(),1600);
+  }
+}
+document.getElementById('celebrateBtn').onclick=burst;
+
+function save(){
+  try{
+    const state={remaining};
+    document.querySelectorAll('input,textarea').forEach(el=>state[el.id]=el.type==='checkbox'?el.checked:el.value);
+    localStorage.setItem('businessChallengeV2',JSON.stringify(state));
+  }catch(e){}
+}
+function load(){
+  try{
+    const state=JSON.parse(localStorage.getItem('businessChallengeV2')||'{}');
+    Object.entries(state).forEach(([id,val])=>{
+      if(id==='remaining'){ remaining=Number(val)||3600; return; }
+      const el=document.getElementById(id);
+      if(!el) return;
+      if(el.type==='checkbox') el.checked=val; else el.value=val;
+    });
+  }catch(e){}
+  categories.forEach((c,i)=>{
+    if(document.getElementById('n'+i)) document.getElementById('s'+i).value=document.getElementById('n'+i).value||0;
+  });
+  paintTime(); updateBudget(); updateChecks(); updateMaster();
+}
+document.addEventListener('input',e=>{
+  if(e.target.matches('textarea,input[type=text]')){ save(); updateMaster(); }
+});
+load();
+</script>
+</body>
+</html>
